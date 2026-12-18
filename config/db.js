@@ -25,12 +25,16 @@ const connectDB = async () => {
     .then(async () => {
       const connectedDatabase = client.db();
       const studios = connectedDatabase.collection("studios");
+      const bookings = connectedDatabase.collection("bookings");
 
       await Promise.all([
         studios.createIndex({ category: 1 }),
         studios.createIndex({ ownerEmail: 1 }),
         studios.createIndex({ createdAt: 1 }),
         studios.createIndex({ rating: 1 }),
+        bookings.createIndex({ studioId: 1, date: 1, status: 1 }),
+        bookings.createIndex({ userEmail: 1 }),
+        bookings.createIndex({ studioOwnerEmail: 1 }),
       ]);
 
       database = connectedDatabase;

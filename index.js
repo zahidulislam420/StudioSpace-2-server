@@ -4,6 +4,7 @@ const express = require("express");
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const authRoutes = require("./routes/authRoutes");
+const bookingRoutes = require("./routes/bookingRoutes");
 const { studioRoutes, myStudiosRoutes } = require("./routes/studioRoutes");
 const { connectDB } = require("./config/db");
 
@@ -19,6 +20,7 @@ app.use(
 app.use(cookieParser());
 app.use(express.json());
 app.use("/api", authRoutes);
+app.use("/api", bookingRoutes);
 app.use("/api/studios", studioRoutes);
 app.use("/api", myStudiosRoutes);
 
