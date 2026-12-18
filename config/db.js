@@ -26,6 +26,7 @@ const connectDB = async () => {
       const connectedDatabase = client.db();
       const studios = connectedDatabase.collection("studios");
       const bookings = connectedDatabase.collection("bookings");
+      const wishlist = connectedDatabase.collection("wishlist");
 
       await Promise.all([
         studios.createIndex({ category: 1 }),
@@ -35,6 +36,11 @@ const connectDB = async () => {
         bookings.createIndex({ studioId: 1, date: 1, status: 1 }),
         bookings.createIndex({ userEmail: 1 }),
         bookings.createIndex({ studioOwnerEmail: 1 }),
+        wishlist.createIndex(
+          { userEmail: 1, studioId: 1 },
+          { unique: true }
+        ),
+        wishlist.createIndex({ userEmail: 1 }),
       ]);
 
       database = connectedDatabase;
@@ -61,6 +67,7 @@ const getCollection = (name) => {
 
 const getStudiosCollection = () => getCollection("studios");
 const getBookingsCollection = () => getCollection("bookings");
+const getWishlistCollection = () => getCollection("wishlist");
 
 const closeDB = async () => {
   if (client) {
@@ -76,5 +83,6 @@ module.exports = {
   connectDB,
   getStudiosCollection,
   getBookingsCollection,
+  getWishlistCollection,
   closeDB,
 };

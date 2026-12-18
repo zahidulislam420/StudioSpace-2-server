@@ -1,5 +1,8 @@
 const { ObjectId } = require("mongodb");
-const { getStudiosCollection } = require("../config/db");
+const {
+  getStudiosCollection,
+  getWishlistCollection,
+} = require("../config/db");
 const { STUDIO_CATEGORIES } = require("../constants/studioCategories");
 
 const UPDATABLE_FIELDS = [
@@ -422,6 +425,8 @@ const deleteStudio = async (req, res) => {
       message: stillExists ? "You do not own this studio" : "Studio not found",
     });
   }
+
+  await getWishlistCollection().deleteMany({ studioId: id });
 
   return res.json({
     success: true,
